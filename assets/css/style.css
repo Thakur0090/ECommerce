@@ -1,0 +1,335 @@
+/* ========================================
+   Global Reset & Variables — Black & White
+======================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+:root {
+  /* Background */
+  --bg-gradient: linear-gradient(120deg, #f7f7f8, #e9eaec);
+
+  /* Glass & borders */
+  --glass-bg: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(0, 0, 0, 0.12);
+
+  /* Text colors */
+  --primary-text: #111214;
+  --muted-text: #6b6f76;
+
+  /* Accent */
+  --accent: #111214;
+
+  /* Typography */
+  --font-main: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* Layout */
+  --max-width: 1200px;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+  --transition-fast: .25s ease;
+
+  /* Dynamic header height (updated by JS) */
+  --header-h: 68px;
+}
+
+/* Dark Mode (still grayscale) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-gradient: linear-gradient(120deg, #151518, #1d1f24);
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --border-glow: rgba(255, 255, 255, 0.10);
+    --primary-text: #e9e9ef;
+    --accent: #f2f2f2;
+    --shadow: 0 8px 28px rgba(0,0,0,.45);
+  }
+}
+
+/* ========================================
+   Base
+======================================== */
+html { font-size: 16px; }
+body{
+  font-family: var(--font-main);
+  background: var(--bg-gradient);
+  background-size: 300% 300%;
+  animation: bgMove 14s ease infinite;
+  color: var(--primary-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img, video { max-width: 100%; height: auto; display: block; }
+
+/* MAIN: content sits below current header height */
+.page-main {
+  padding: clamp(14px, 2.5vw, 26px);
+  margin-top: var(--header-h, 68px);
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ========================================
+   Header / Navigation
+======================================== */
+.site-header{
+  position: sticky; top:0; z-index:1000;
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.nav-inner{
+  max-width: var(--max-width); margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 12px 16px;
+}
+
+.brand{
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--primary-text); text-decoration: none; font-weight: 700;
+}
+.brand-text{
+  font-weight: 800;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  background: linear-gradient(90deg, #111, #6a6a6a, #111);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: textShift 5s ease-in-out infinite;
+}
+@keyframes textShift{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+/* Hamburger */
+.nav-toggle{
+  display:none; background:none; border:none; cursor:pointer; padding:8px;
+}
+.nav-toggle .bar{
+  display:block; width:24px; height:2px; margin:5px 0; background: var(--primary-text);
+  transition: transform .25s ease, opacity .25s ease;
+}
+.nav-toggle.open .bar:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open .bar:nth-child(2){ opacity:0; }
+.nav-toggle.open .bar:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+
+/* Desktop nav */
+.nav-links{ display:flex; align-items:center; justify-content:flex-end; gap:18px; }
+.nav-link{
+  position:relative; text-decoration:none; color: var(--primary-text); font-weight:600;
+  padding:8px 4px; transition: color .2s ease;
+}
+.nav-link::after{
+  content:''; position:absolute; left:0; bottom:-4px; height:2px; width:0;
+  background: currentColor; transition: width .2s ease;
+}
+.nav-link:hover{ color: var(--accent); }
+.nav-link:hover::after{ width:100%; }
+.nav-link.is-active{ color: var(--accent); }
+.nav-link.is-active::after{ width:100%; }
+
+/* Cart badge */
+.cart-link{ display:inline-flex; align-items:center; gap:8px; }
+.badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:22px; height:22px; padding:0 6px;
+  border-radius: 999px; background: var(--accent); color:#fff;
+  font-size:.8rem; font-weight:700; line-height:1;
+}
+
+/* Right-side group */
+.nav-group{ display:inline-flex; align-items:center; gap:12px; }
+.greet{ font-weight:600; opacity:.85; }
+
+.btn-link{
+  text-decoration:none; font-weight:600; padding:8px 10px; border-radius:10px;
+  transition: background .2s ease, color .2s ease;
+}
+.btn-link:hover{ background: rgba(0,0,0,.06); }
+.btn-cta{
+  text-decoration:none; color:#fff; background: var(--accent); font-weight:700;
+  padding:10px 14px; border-radius:999px; box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition: transform .15s ease, filter .2s ease;
+}
+.btn-cta:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+
+/* ========================================
+   Product Cards
+======================================== */
+.product-list{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  margin: clamp(18px, 3vw, 40px) auto 0;
+  width: min(100% - 24px, var(--max-width));
+}
+.product-item{
+  background: var(--glass-bg);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  padding: 16px;
+  text-align:center;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  transition: transform .2s ease, box-shadow .25s ease;
+  animation: fadeInUp .6s ease both;
+}
+.product-item:hover{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 34px rgba(0,0,0,.18);
+}
+.product-item img{
+  width:100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform .35s ease, filter .25s ease;
+}
+.product-item:hover img{ transform: scale(1.05); filter: brightness(1.06); }
+.product-item h3{ font-size: 1.05rem; margin: 12px 0 6px; font-weight:700; }
+.product-item p{ font-size:.9rem; opacity:.9; margin-bottom:10px; color: var(--muted-text); }
+.product-price{ font-size:1.1rem; font-weight:700; }
+
+/* ========================================
+   Mobile — Push-down drawer (no overlay)
+======================================== */
+@media (max-width: 960px){
+  .nav-toggle{ display:inline-block; order:3; justify-self:end; }
+  .brand{ order:1; }
+
+  /* Collapsing panel under header — pushes content down */
+  .nav-links{
+    position: static;                 /* not fixed; won't overlay */
+    display: grid;
+    grid-auto-rows: min-content;
+    gap: 8px;
+    padding: 0 16px 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--border-glow);
+
+    max-height: 0;                    /* collapsed */
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .3s ease, opacity .2s ease;
+    will-change: max-height;
+  }
+  .nav-links.open{
+    max-height: 60vh;                 /* expanded height */
+    opacity: 1;
+  }
+
+  .nav-group{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+  .nav-link, .btn-link, .btn-cta{
+    padding: 12px 6px;                /* comfy tap targets */
+  }
+}
+
+/* ========================================
+   Smallest screens
+======================================== */
+@media (max-width: 600px){
+  html{ font-size: 15px; }
+  .badge{ min-width: 20px; height:20px; font-size:.75rem; }
+  .btn-cta{ padding: 9px 12px; }
+}
+
+/* Animations */
+@keyframes fadeInUp{ from{transform:translateY(22px);opacity:0} to{transform:translateY(0);opacity:1} }
+
+
+
+
+/* Ensure header sits above everything (search suggestions, etc.) */
+.site-header { z-index: 2000; }
+
+/* Mobile behavior driven by JS: html.is-mobile gets set when <= 960px */
+.is-mobile .nav-toggle { display: inline-block; order: 3; justify-self: end; }
+.is-mobile .brand { order: 1; }
+
+/* Push-down drawer: hidden by default in mobile */
+.is-mobile #primary-nav {
+  position: static;                 /* not fixed; won't overlay content */
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 8px;
+  padding: 0 16px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-glow);
+
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .3s ease, opacity .2s ease;
+  will-change: max-height;
+}
+
+/* When JS toggles .open, header height grows and content moves down */
+.is-mobile #primary-nav.open {
+  max-height: 70vh;
+  opacity: 1;
+}
+
+/* Stack account buttons neatly in mobile */
+.is-mobile .nav-group {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+
+/* Keep tap targets comfy */
+.is-mobile .nav-link,
+.is-mobile .btn-link,
+.is-mobile .btn-cta { padding: 12px 6px; }
+
+/* ===== FINAL MOBILE FIX (safe overrides) ===== */
+@media (max-width: 960px) {
+  /* Keep header & toggle on top so they're always clickable */
+  .site-header { position: sticky; top: 0; z-index: 3000; }
+  .nav-toggle { display: inline-block; position: relative; z-index: 3100; }
+
+  /* Collapse nav by default (push-down, not overlay) */
+  #primary-nav {
+    position: static !important;           /* not fixed overlay */
+    display: grid !important;              /* grid so it stacks items */
+    grid-auto-rows: min-content;
+    gap: 8px;
+    padding: 0 16px 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--border-glow);
+
+    max-height: 0;                         /* collapsed until .open */
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height .3s ease, opacity .2s ease;
+    will-change: max-height;
+  }
+
+  /* When JS toggles .open, header grows and content moves down */
+  #primary-nav.open {
+    max-height: 70vh;
+    opacity: 1;
+  }
+
+  /* Stack account buttons neatly */
+  .nav-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-bottom: 10px;
+  }
+
+  /* Comfy tap targets */
+  .nav-link, .btn-link, .btn-cta { padding: 12px 6px; }
+}
+
+/* Ensure the page content always sits below current header height */
+.page-main { margin-top: var(--header-h, 68px) !important; }
+
+
